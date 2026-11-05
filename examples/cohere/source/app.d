@@ -13,7 +13,7 @@ string[] embed(string[] texts, string inputType)
     string url = "https://api.cohere.com/v2/embed";
     JSONValue data;
     data["texts"] = texts;
-    data["model"] = "embed-v4.0";
+    data["model"] = "embed-v5.0-pro";
     data["input_type"] = inputType;
     data["embedding_types"] = ["ubinary"];
 
@@ -32,7 +32,7 @@ void main()
 
     conn.exec("CREATE EXTENSION IF NOT EXISTS vector");
     conn.exec("DROP TABLE IF EXISTS documents");
-    conn.exec("CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))");
+    conn.exec("CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))");
 
     string[] documents = [
         "The dog is barking",
